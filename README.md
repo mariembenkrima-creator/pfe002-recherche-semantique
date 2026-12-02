@@ -178,3 +178,25 @@ La liste des sources et la licence de chacune sont consignées dans `corpus/sour
 
 **Limites** : corpus réduit, PDF à texte natif uniquement (pas de document scanné pour tester
 l'OCR). Il sera complété aux sprints suivants.
+
+## Dépôt de documents
+
+```powershell
+python scripts/deposer.py chemin\vers\document.pdf [autre_document.pdf ...]
+```
+
+Pour chaque fichier, le système :
+- calcule son **empreinte SHA-256** ;
+- lui attribue un **identifiant stable** fondé sur cette empreinte (`doc-` + 16 premiers caractères) :
+  le même contenu donne toujours le même identifiant ;
+- reconnaît un fichier **déjà déposé**, même sous un autre nom, et ne crée pas de doublon ;
+- conserve l'**original** à l'identique, en lecture seule, dans `data/depot/originaux/` (non versionné).
+
+Les fiches des documents (identifiant, empreinte, nom d'origine, taille, date de dépôt) sont dans
+`data/depot/registre.json`. Vérifier qu'un original n'a pas été modifié :
+
+```powershell
+(Get-FileHash data\depot\originaux\<identifiant>.pdf).Hash
+```
+
+L'empreinte affichée doit être identique à celle du registre.
