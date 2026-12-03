@@ -125,6 +125,8 @@ pygments==2.21.0
     # via
     #   pytest
     #   rich
+pypdfium2==5.15.2
+    # via -r requirements.in
 pytest==9.2.0
     # via
     #   -r requirements.in

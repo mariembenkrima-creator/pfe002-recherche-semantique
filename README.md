@@ -200,3 +200,24 @@ Les fiches des documents (identifiant, empreinte, nom d'origine, taille, date de
 ```
 
 L'empreinte affichée doit être identique à celle du registre.
+
+
+## Ingestion : dépôt et extraction du texte (PDF natifs)
+
+```powershell
+python scripts/ingerer.py chemin\vers\document.pdf [autre_document.pdf ...]
+```
+
+Pour chaque PDF : dépôt (empreinte et identifiant), puis extraction du texte avec
+[pypdfium2](https://github.com/pypdfium2-team/pypdfium2) :
+- les pages sont extraites **dans l'ordre** ;
+- les **en-têtes et pieds de page répétés** (cote du document, numéros de page) sont retirés
+  et listés dans `lignes_retirees` ;
+- les lignes arabes stockées en ordre visuel sont remises dans l'**ordre de lecture**
+  (détection automatique) ;
+- le **nombre de caractères extraits** est journalisé à l'écran et dans `data/journal/ingestion.log`.
+
+Le résultat est enregistré dans `data/depot/textes/<identifiant>.json` (non versionné).
+
+**Limites connues** : lettres étirées (ـ) non retirées (prévu en normalisation), certaines cotes
+latines mélangées dans les phrases arabes, ligatures cassées dans certains PDF.

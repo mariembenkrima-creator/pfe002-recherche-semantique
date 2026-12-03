@@ -3,6 +3,7 @@ sentence-transformers
 qdrant-client
 fastapi
 uvicorn
+pypdfium2
 
 # Tests et qualité du code
 pytest
